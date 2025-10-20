@@ -236,12 +236,12 @@ class Fetch:
         if variable in ref.PLVARS:
             try:
                 if all(level in ref.PLEVELS for level in self.pressure_levels):
-                    name += "pressure-levels"
-                    request["pressure_level"] = self.pressure_levels
-                else:
                     raise ValueError(
                         "Invalid pressure levels. Allowed values are: {}"
                         .format(ref.PLEVELS))
+                else:
+                    name += "pressure-levels"
+                    request["pressure_level"] = self.pressure_levels
             except TypeError:
                 raise ValueError(
                     "Invalid pressure levels. Allowed values are: {}"
