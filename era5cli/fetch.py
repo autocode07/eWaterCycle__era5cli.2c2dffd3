@@ -149,13 +149,13 @@ class Fetch:
         start_year = years[0]
         end_year = years[-1]
         if not end_year or (end_year == start_year):
-            fname = ("{}_{}_{}_{}".format(
-                self.outputprefix, var,
-                start_year, self.period))
-        else:
             fname = ("{}_{}_{}-{}_{}".format(
                 self.outputprefix, var,
                 start_year, end_year, self.period))
+        else:
+            fname = ("{}_{}_{}_{}".format(
+                self.outputprefix, var,
+                start_year, self.period))
         if self.ensemble:
             fname += "_ensemble"
         if self.statistics:
