@@ -191,37 +191,6 @@ class Fetch:
             pool = Pool(nodes=self.threads)
         pool.map(self._getdata, variables, years, outputfiles)
 
-    def _product_type(self):
-        """Construct the product type name from the options."""
-        producttype = ""
-
-        if self.ensemble:
-            producttype += "ensemble_members"
-        elif not self.ensemble:
-            producttype += "reanalysis"
-
-        if self.period == "monthly" and not self.prelimbe:
-            producttype = "monthly_averaged_" + producttype
-            if self.synoptic:
-                producttype += "_by_hour_of_day"
-        elif self.period == "monthly" and self.prelimbe:
-            if self.ensemble:
-                producttype = "members-"
-            elif not self.ensemble:
-                producttype = "reanalysis-"
-            if self.synoptic:
-                producttype += "synoptic-monthly-means"
-            elif not self.synoptic:
-                producttype += "monthly-means-of-daily-means"
-        elif self.period == "hourly" and self.ensemble and self.statistics:
-            producttype = [
-                "ensemble_members",
-                "ensemble_mean",
-                "ensemble_spread",
-            ]
-
-        return producttype
-
     def _build_request(self, variable, years):
         """Build the download request for the retrieve method of cdsapi."""
         name = "reanalysis-era5-"
