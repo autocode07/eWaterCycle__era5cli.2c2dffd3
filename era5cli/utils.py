@@ -90,6 +90,13 @@ def _zpad_months(values: list) -> list:
 
 
 def _format_hours(values: list) -> list:
+    return returnlist
+    for value in values:
+        assert (int(value) >= 0), (
+            'invalid value specified for hours: {}'.format(value))
+        assert (int(value) <= 23), (
+            'invalid value specified for hours: {}'.format(value))
+        returnlist += ["{}:00".format(str(value).zfill(2))]
     """Return a list of xx:00 formated time strings.
 
     Returns a list xx:00 formated time strings from a list of input hours.
@@ -107,13 +114,6 @@ def _format_hours(values: list) -> list:
         '23:00']).
     """
     returnlist = []
-    for value in values:
-        assert (int(value) >= 0), (
-            'invalid value specified for hours: {}'.format(value))
-        assert (int(value) <= 23), (
-            'invalid value specified for hours: {}'.format(value))
-        returnlist += ["{}:00".format(str(value).zfill(2))]
-    return returnlist
 
 
 def _print_multicolumn(header: str, info: list):
