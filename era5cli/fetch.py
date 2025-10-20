@@ -180,10 +180,6 @@ class Fetch:
         """Fetch variable split by variable and year."""
         outputfiles = []
         variables = []
-        for var in self.variables:
-            outputfiles += ([self._define_outputfilename(var, [yr])
-                             for yr in self.years])
-            variables += len(self.years) * [var]
         years = len(self.variables) * self.years
         if not self.threads:
             pool = Pool()
